@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oqtepa Lavash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+
+        <a href="#" class="logo">
+            <span>Oqtepa</span>
+            <span>Lavash</span>
+        </a>
+
+        <div class="header-content">
+
+            <nav class="navbar">
+                <div class="nav-links">
+                    <a href="#">Меню</a>
+                    <a href="#">Акции</a>
+                    <a href="#">О нас</a>
+                    <a href="#">Филиалы</a>
+                    <a href="#">Контакты</a>
+                </div>
+
+                <div class="header-info">
+                    <div class="info-item">
+                        <span class="circle">📍</span>
+                        <p>Доставка или еда навынос
+                            <span>Доставка</span>
+                        </p>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="circle">🌐</span>
+                        <p>Регион
+                            <span>Ташкент</span>
+                        </p>
+                    </div>
+
+                    <div class="language">
+                        🇷🇺 <span>RU</span>⌄
+                    </div>
+                </div>
+            </nav>
+
+            <div class="search-box">
+                <input id="searchInput"
+                       type="text"
+                       placeholder="Поиск...">
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<!-- REKLAMA BANNERLARI -->
+
+<section class="banner-section">
+
+    <button class="slider-btn prev" id="prevBtn">‹</button>
+
+    <div class="slider-window">
+        <div class="slider-track" id="sliderTrack">
+
+            <!-- 1-BANNER -->
+            <article class="banner banner-blue">
+                <div class="banner-copy">
+                    <h2>OQTEPA<br>LAVASH</h2>
+                    <p>Sevimli ta'mingiz!</p>
+                    <strong>39 000</strong>
+                </div>
+
+                <img
+                    src="https://cc.oqtepalavash.uz/api/image/0329dee4-c085-4d9e-8598-d3c89bc788b3_small.png"
+                    alt="Lavash seti">
+            </article>
+
+
+            <!-- 2-BANNER -->
+            <article class="banner banner-punch">
+
+                <div class="punch-copy">
+                    <h1>Punshning</h1>
+                    <h2>o‘zgacha ta’mini<br>his eting</h2>
+                    <strong>18 000</strong>
+                </div>
+
+                <div class="punch-products">
+                    <img
+                        src="https://cc.oqtepalavash.uz/api/image/1dcb955e-1251-4d27-8187-0c2a1cde97e4_small.png"
+                        alt="Malinali punsh">
+
+                    <img
+                        src="https://cc.oqtepalavash.uz/api/image/7acb764f-cd06-46c8-929e-d8b7bf2d671d_small.png"
+                        alt="Mango mandarin punsh">
+                </div>
+
+                <div class="product-label label-one">
+                    Malinali<br>punsh
+                </div>
+
+                <div class="product-label label-two">
+                    Mango,<br>mandari,<br>asalli punsh
+                </div>
+
+            </article>
+
+
+            <!-- 3-BANNER -->
+            <article class="banner banner-green">
+
+                <div class="banner-copy">
+                    <h2>BURGER<br>TIME!</h2>
+                    <p>Sevimli burgeringiz</p>
+                    <strong>34 000</strong>
+                </div>
+
+                <img
+                    src="https://cc.oqtepalavash.uz/api/image/1d403cbb-1454-4b45-8885-81c440ee0d1c_small.png"
+                    alt="Oqtepa burger">
+
+            </article>
+
+        </div>
+    </div>
+
+    <button class="slider-btn next" id="nextBtn">›</button>
+
+    <div class="slider-dots" id="sliderDots"></div>
+
+</section>
+
+<!-- SIDEBAR / KATALOG -->
+
+<section class="catalog-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-heading">
+            <h2>Katalog</h2>
+            <button id="closeSidebar">×</button>
+        </div>
+
+        <div class="category-list">
+
+            <a href="#lavash" class="category-item active">
+                <span class="category-icon">🌯</span>
+                <span>Lavashlar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#burger" class="category-item">
+                <span class="category-icon">🍔</span>
+                <span>Burgerlar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#sets" class="category-item">
+                <span class="category-icon">🍟</span>
+                <span>Setlar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#doner" class="category-item">
+                <span class="category-icon">🥙</span>
+                <span>Donarlar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#chicken" class="category-item">
+                <span class="category-icon">🍗</span>
+                <span>Tovuq mahsulotlari</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#hotdog" class="category-item">
+                <span class="category-icon">🌭</span>
+                <span>Hot-doglar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#snacks" class="category-item">
+                <span class="category-icon">🍿</span>
+                <span>Sneklar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#pizza" class="category-item">
+                <span class="category-icon">🍕</span>
+                <span>Pitsalar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#salads" class="category-item">
+                <span class="category-icon">🥗</span>
+                <span>Salatlar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#drinks" class="category-item">
+                <span class="category-icon">🥤</span>
+                <span>Ichimliklar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#desserts" class="category-item">
+                <span class="category-icon">🍩</span>
+                <span>Shirinliklar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+            <a href="#sauces" class="category-item">
+                <span class="category-icon">🥫</span>
+                <span>Souslar</span>
+                <span class="category-arrow">›</span>
+            </a>
+
+        </div>
+    </aside>
+
+
+    <!-- MAHSULOTLAR QISMI -->
+
+    <main class="catalog-content">
+
+        <button class="mobile-catalog-btn" id="openSidebar">
+            ☰ Katalog
+        </button>
+
+        <section class="product-section" id="lavash">
+            <h2>🌯 Lavashlar</h2>
+            <div class="product-placeholder">
+                <img src="https://cc.oqtepalavash.uz/api/image/0329dee4-c085-4d9e-8598-d3c89bc788b3_small.png" alt="Lavash">
+                <div>
+                    <h3>Oqtepa Lavash</h3>
+                    <p>Sevimli lavashlaringiz shu yerda</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="burger">
+            <h2>🍔 Burgerlar</h2>
+            <div class="product-placeholder">
+                <img src="https://cc.oqtepalavash.uz/api/image/1d403cbb-1454-4b45-8885-81c440ee0d1c_small.png" alt="Burger">
+                <div>
+                    <h3>Oqtepa Burger</h3>
+                    <p>Mazali burgerlar</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="sets">
+            <h2>🍟 Setlar</h2>
+            <div class="product-placeholder">
+                <img src="https://cc.oqtepalavash.uz/api/image/0329dee4-c085-4d9e-8598-d3c89bc788b3_small.png" alt="Lavash set">
+                <div>
+                    <h3>Lavash set</h3>
+                    <p>Sevimli taomlar to‘plami</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="doner">
+            <h2>🥙 Donarlar</h2>
+        </section>
+
+        <section class="product-section" id="chicken">
+            <h2>🍗 Tovuq mahsulotlari</h2>
+        </section>
+
+        <section class="product-section" id="hotdog">
+            <h2>🌭 Hot-doglar</h2>
+        </section>
+
+        <section class="product-section" id="snacks">
+            <h2>🍿 Sneklar</h2>
+        </section>
+
+        <section class="product-section" id="pizza">
+            <h2>🍕 Pitsalar</h2>
+        </section>
+
+        <section class="product-section" id="salads">
+            <h2>🥗 Salatlar</h2>
+        </section>
+
+        <section class="product-section" id="drinks">
+            <h2>🥤 Ichimliklar</h2>
+            <div class="product-placeholder">
+                <img src="https://cc.oqtepalavash.uz/api/image/1dcb955e-1251-4d27-8187-0c2a1cde97e4_small.png" alt="Punsh">
+                <div>
+                    <h3>Malinali punsh</h3>
+                    <p>Yoqimli ichimliklar</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="desserts">
+            <h2>🍩 Shirinliklar</h2>
+        </section>
+
+        <section class="product-section" id="sauces">
+            <h2>🥫 Souslar</h2>
+        </section>
+
+    </main>
+
+</section>
+<!-- OQTEPA LAVASH KATALOGI -->
+<section class="catalog-layout" id="catalog">
+
+  <aside class="sidebar" id="sidebar">
+    <h2 class="sidebar-title">Katalog</h2>
+
+    <nav class="category-list">
+      <a href="#lavash" class="category-item active">🌯 Lavash</a>
+      <a href="#burger" class="category-item">🍔 Burgerlar</a>
+      <a href="#sets" class="category-item">🍟 Setlar</a>
+      <a href="#doner" class="category-item">🥙 Donerlar</a>
+      <a href="#hotdog" class="category-item">🌭 Hot-doglar</a>
+      <a href="#pizza" class="category-item">🍕 Pitsalar</a>
+      <a href="#snacks" class="category-item">🍟 Sneklar</a>
+      <a href="#salads" class="category-item">🥗 Salatlar</a>
+      <a href="#lemonade" class="category-item">🥤 Limonadlar</a>
+      <a href="#drinks" class="category-item">🧃 Ichimliklar</a>
+      <a href="#desserts" class="category-item">🧁 Shirinliklar</a>
+    </nav>
+  </aside>
+
+  <main class="catalog-content">
+
+    <div class="catalog-heading">
+      <h1>Bizning menyu</h1>
+      <p>O‘zingiz yoqtirgan taomni tanlang</p>
+    </div>
+
+    <!-- LAVASH -->
+    <section class="product-section" id="lavash">
+      <h2>🌯 Lavash</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/b3eaeb30-499a-4dfa-8436-a94c7485c126_small.png" alt="Lavash">
+          <div class="product-info">
+            <h3>Mini lavash</h3>
+            <p>32 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/aa44149a-db72-44ca-8749-18b7d87cb51e_small.png" alt="Tandir lavash">
+          <div class="product-info">
+            <h3>Tandir lavash</h3>
+            <p>39 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BURGER -->
+    <section class="product-section" id="burger">
+      <h2>🍔 Burgerlar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/aded92a9-ef14-47ed-b424-b11c43d02873_small.png" alt="Gamburger">
+          <div class="product-info">
+            <h3>Gamburger</h3>
+            <p>34 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SETLAR -->
+    <section class="product-section" id="sets">
+      <h2>🍟 Setlar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/3c8d2254-1262-4dda-ac5b-e44dd5494328_small.png" alt="Set kartoshkasi">
+          <div class="product-info">
+            <h3>Lavash set</h3>
+            <p>59 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- DONER -->
+    <section class="product-section" id="doner">
+      <h2>🥙 Donerlar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/b3eaeb30-499a-4dfa-8436-a94c7485c126_small.png" alt="Doner">
+          <div class="product-info">
+            <h3>Pita doner</h3>
+            <p>35 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HOT DOG -->
+    <section class="product-section" id="hotdog">
+      <h2>🌭 Hot-doglar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/8a0ee504-017f-4709-b82c-93e633bc30e3_small.png" alt="Hot dog">
+          <div class="product-info">
+            <h3>Hot-dog</h3>
+            <p>19 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PIZZA -->
+    <section class="product-section" id="pizza">
+      <h2>🍕 Pitsalar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/a4377e70-5046-41bb-8ce3-14fe7cd25e96_small.png" alt="Pizza">
+          <div class="product-info">
+            <h3>Donar pitsa</h3>
+            <p>115 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SNEKLAR -->
+    <section class="product-section" id="snacks">
+      <h2>🍟 Sneklar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/3c8d2254-1262-4dda-ac5b-e44dd5494328_small.png" alt="Fri">
+          <div class="product-info">
+            <h3>Kartoshka fri</h3>
+            <p>12 000 so‘mdan</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SALATLAR -->
+    <section class="product-section" id="salads">
+      <h2>🥗 Salatlar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/bed48a4a-65c5-4a5c-ac3f-e0bfb2c6828d_small.png" alt="Sezar salati">
+          <div class="product-info">
+            <h3>Sezar salati</h3>
+            <p>30 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LIMONADLAR -->
+    <section class="product-section" id="lemonade">
+      <h2>🥤 Limonadlar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/8f2e5a70-b4f1-45f3-8ed9-fbe2b675cfe3_small.png" alt="Limonad">
+          <div class="product-info">
+            <h3>Klassik mojito</h3>
+            <p>18 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/1dcb955e-1251-4d27-8187-0c2a1cde97e4_small.png" alt="Malinali punsh">
+          <div class="product-info">
+            <h3>Malinali punsh</h3>
+            <p>18 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ICHIMLIKLAR -->
+    <section class="product-section" id="drinks">
+      <h2>🧃 Ichimliklar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/83a1a270-83b7-4f95-8a19-5a897dd09e53_small.png" alt="Pepsi">
+          <div class="product-info">
+            <h3>Pepsi 0.3 L</h3>
+            <p>8 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SHIRINLIKLAR -->
+    <section class="product-section" id="desserts">
+      <h2>🧁 Shirinliklar</h2>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <img src="https://cc.oqtepalavash.uz/api/image/baa84ab6-db9f-4288-93e5-7802cb6f619c_small.png" alt="Shokoladli maffin">
+          <div class="product-info">
+            <h3>Shokoladli maffin</h3>
+            <p>20 000 so‘m</p>
+            <button class="add-btn">Tanlash</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+</section>
+<script src="catalog-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

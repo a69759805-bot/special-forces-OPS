@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Admin panel | Oqtepa Lavash</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a class="brand" href="index.html" aria-label="Saytga qaytish">
+        <span class="brand-mark">O</span>
+        <span>Oqtepa <small>ADMIN</small></span>
+      </a>
+      <div class="sidebar-label">BOSHQARUV</div>
+      <nav class="admin-nav" aria-label="Admin navigatsiyasi">
+        <button class="nav-link active" type="button" data-view="dashboard"><span>▦</span> Umumiy ko‘rinish</button>
+        <button class="nav-link" type="button" data-view="products"><span>☷</span> Mahsulotlar</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-avatar">A</div>
+        <div><strong>Administrator</strong><small>Sayt boshqaruvi</small></div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menyuni ochish">☰</button>
+        <div class="breadcrumb">Boshqaruv <span>/</span> <strong id="pageCrumb">Umumiy ko‘rinish</strong></div>
+        <a class="site-link" href="index.html" target="_blank" rel="noopener">Saytni ko‘rish <span>↗</span></a>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="page-heading">
+          <div><p class="eyebrow">BOSHQARUV PANELI</p><h1>Xush kelibsiz 👋</h1><p class="muted">Saytingizdagi mahsulotlarni shu yerdan boshqaring.</p></div>
+          <button class="button button-primary" type="button" data-open-product>＋ Mahsulot qo‘shish</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon orange">☷</div><div><span>Jami mahsulotlar</span><strong id="totalProducts">0</strong><small>Menyudagi barcha mahsulotlar</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">●</div><div><span>Faol mahsulotlar</span><strong id="activeProducts">0</strong><small>Saytda ko‘rsatiladi</small></div></article>
+          <article class="stat-card"><div class="stat-icon purple">▤</div><div><span>Kategoriyalar</span><strong id="totalCategories">0</strong><small>Mavjud menyu bo‘limlari</small></div></article>
+        </div>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>So‘nggi mahsulotlar</h2><p class="muted">Menyu ro‘yxatidagi oxirgi qo‘shilganlar</p></div><button class="text-button" type="button" data-show-products>Barchasini ko‘rish →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>MAHSULOT</th><th>KATEGORIYA</th><th>NARX</th><th>HOLATI</th><th></th></tr></thead><tbody id="recentProducts"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="view" id="productsView">
+        <div class="page-heading">
+          <div><p class="eyebrow">MENYU BOSHQARUVI</p><h1>Mahsulotlar</h1><p class="muted">Mahsulot qo‘shing, tahrirlang yoki saytda ko‘rinishini boshqaring.</p></div>
+          <button class="button button-primary" type="button" data-open-product>＋ Yangi mahsulot</button>
+        </div>
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search-field"><span>⌕</span><input id="productSearch" type="search" placeholder="Mahsulot qidirish..." aria-label="Mahsulot qidirish"></label>
+            <select id="categoryFilter" aria-label="Kategoriya bo‘yicha filtrlash"><option value="">Barcha kategoriyalar</option></select>
+            <select id="statusFilter" aria-label="Holat bo‘yicha filtrlash"><option value="">Barcha holatlar</option><option value="active">Faol</option><option value="inactive">Nofaol</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>MAHSULOT</th><th>KATEGORIYA</th><th>NARX</th><th>HOLATI</th><th>AMALLAR</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+          <div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>Mahsulot topilmadi</strong><p>Qidiruv yoki filtrni o‘zgartirib ko‘ring.</p></div>
+          <div class="table-footer"><span id="resultsCount"></span><span>Ma’lumotlar ushbu brauzerda saqlanadi</span></div>
+        </section>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="productModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">MENYU</p><h2 id="modalTitle">Yangi mahsulot</h2></div><button class="icon-button" id="closeModal" type="button" aria-label="Yopish">×</button></div>
+      <form id="productForm">
+        <input id="productId" type="hidden">
+        <label>Mahsulot nomi<input id="productName" name="name" type="text" maxlength="70" placeholder="Masalan, Tandir lavash" required></label>
+        <div class="form-row">
+          <label>Kategoriya<select id="productCategory" name="category" required></select></label>
+          <label>Narxi (so‘m)<input id="productPrice" name="price" type="number" min="1" step="1" placeholder="39000" required></label>
+        </div>
+        <label>Rasm manzili<input id="productImage" name="image" type="url" placeholder="https://..." required></label>
+        <label class="availability"><input id="productAvailable" type="checkbox" checked><span><strong>Saytda faol</strong><small>Nofaol mahsulot mijozlarga ko‘rsatilmaydi</small></span></label>
+        <div class="modal-actions"><button class="button button-quiet" id="cancelModal" type="button">Bekor qilish</button><button class="button button-primary" type="submit">Saqlash</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="catalog-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
